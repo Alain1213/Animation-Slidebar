@@ -1,0 +1,148 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box; /* Ensures padding doesn't affect total width */
+    list-style: none; /* Removes bullet points globally */
+    text-decoration: none; /* Removes underlines globally */
+}
+
+.main_box {
+    /* Ensure you have a file named photo.jpg in the same folder */
+    background: url("photo.jpg") no-repeat center center;
+    height: 100vh;
+    background-size: cover;
+    position: relative; /* Needed for absolute positioning of children */
+}
+
+.btn_one {
+    color: white;
+    font-size: 30px;
+    font-weight: 700;
+    position: absolute;
+    left: 16px;
+    top: 10px; /* Added top to align it better */
+    line-height: 60px;
+    cursor: pointer;
+    transition: all 0.3s linear;
+}
+
+.sidebar_menu {
+    position: fixed;
+    left: -300px; /* Hidden by default */
+    height: 100vh;
+    width: 300px; /* Width is required for the left property to work properly */
+    background-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(5px); /* Adds a glass blur effect */
+    transition: all 0.3s linear;
+    z-index: 99; /* Ensures menu stays on top */
+}
+
+.sidebar_menu .logo {
+    position: absolute;
+    width: 100%;
+    line-height: 60px;
+    box-shadow: 0 2px 4px rgba(255, 255, 255, 0.5);
+    height: 60px;
+}
+
+/* Fixed typo: .siderbar_menu -> .sidebar_menu */
+.sidebar_menu .logo a {
+    position: absolute;
+    left: 50px;
+    color: white;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.sidebar_menu .btn_two i {
+    color: grey;
+    font-size: 25px;
+    line-height: 60px;
+    position: absolute;
+    left: 260px; /* Adjusted slightly to fit width */
+    top: 0;
+    opacity: 0;
+    cursor: pointer;
+    transition: all 0.3s linear;
+}
+
+.sidebar_menu .menu {
+    width: 100%;
+    position: absolute; /* Added position so 'top' works */
+    top: 80px;
+}
+
+.sidebar_menu .menu li {
+    margin: 6px;
+    padding: 14px 20px;
+    transition: all 0.3s ease;
+}
+
+.sidebar_menu .menu i, 
+.sidebar_menu .menu a {
+    color: white;
+    font-size: 20px;
+}
+
+.sidebar_menu .menu i {
+    padding-right: 10px; /* Better spacing than just padding: 8px */
+}
+
+.sidebar_menu .social_media {
+    position: absolute;
+    left: 0;
+    bottom: 50px;
+    width: 100%;
+    text-align: center; /* Centers the icons */
+}
+
+.sidebar_menu .social_media ul {
+    display: flex; /* Aligns items horizontally */
+    justify-content: center;
+}
+
+.sidebar_menu .social_media i {
+    color: white;
+    opacity: 0.5;
+    padding: 0 10px;
+    transition: all 0.3s ease;
+}
+
+#check {
+    display: none;
+}
+
+/* Fixed typo: .siderbar_menu -> .sidebar_menu */
+.sidebar_menu .menu li:hover {
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.btn_one i:hover {
+    font-size: 35px; /* Reduced slightly to prevent layout jump */
+}
+
+.btn_two i:hover {
+    font-size: 30px;
+}
+
+.sidebar_menu .social_media i:hover {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+/* Toggle Logic */
+#check:checked ~ .sidebar_menu {
+    left: 0;
+}
+
+#check:checked ~ .btn_one i {
+    opacity: 0;
+    pointer-events: none; /* Prevents clicking hidden button */
+}
+
+#check:checked ~ .sidebar_menu .btn_two i {
+    opacity: 1;
+}
